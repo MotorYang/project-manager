@@ -1,0 +1,151 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:project_manager.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="550"
+        x:Class="project_manager.Views.AddShortcutDialog"
+        Title="Add Shortcut"
+        Width="520" Height="550"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="-1"
+        SystemDecorations="None"
+        Background="Transparent">
+
+    <Border Background="White" CornerRadius="15" Margin="0">
+        <Grid>
+            <!-- Custom Title Bar -->
+            <Border Height="40"
+                    Background="#2D7DFF"
+                    VerticalAlignment="Top"
+                    PointerPressed="TitleBar_PointerPressed">
+                <Grid>
+                    <TextBlock Text="&#x2b; 添加快捷方式"
+                               FontFamily="{DynamicResource FontAwesome}"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="20,0"/>
+
+                    <Button FontFamily="{DynamicResource FontAwesome}" Content="&#xf00d;"
+                            Width="40" Height="40"
+                            HorizontalAlignment="Right"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="White"
+                            FontSize="14"
+                            Click="CloseButton_Click">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#1A6BEB"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Content -->
+            <Grid Margin="25,52,25,25">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Form -->
+                <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="15">
+                        <!-- Name Field -->
+                        <StackPanel Spacing="6">
+                            <TextBlock Classes="Body" Text="名称：" FontWeight="SemiBold"/>
+                            <TextBox x:Name="NameTextBox" Watermark="输入快捷方式名称..."/>
+                        </StackPanel>
+
+                        <!-- Type Selection -->
+                        <StackPanel Spacing="6">
+                            <TextBlock Classes="Body" Text="类型：" FontWeight="SemiBold"/>
+                            <ComboBox x:Name="TypeComboBox"
+                                      SelectedIndex="0"
+                                      SelectionChanged="TypeComboBox_SelectionChanged">
+                                <ComboBoxItem Content="网页链接"/>
+                                <ComboBoxItem Content="本地应用"/>
+                                <ComboBoxItem Content="文件夹"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <!-- Target Field -->
+                        <StackPanel Spacing="6">
+                            <TextBlock x:Name="TargetLabel" Classes="Body" Text="URL：" FontWeight="SemiBold"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- URL TextBox -->
+                                <TextBox x:Name="UrlTextBox"
+                                         Grid.Column="0"
+                                         Watermark="https://example.com"
+                                         IsVisible="True"/>
+
+                                <!-- File/Folder Path -->
+                                <TextBox x:Name="PathTextBox"
+                                         Grid.Column="0"
+                                         IsReadOnly="True"
+                                         Watermark="选择路径..."
+                                         IsVisible="False"/>
+                                <Button x:Name="BrowseButton"
+                                        Grid.Column="1"
+                                        Content="浏览"
+                                        Classes="Secondary"
+                                        Margin="8,0,0,0"
+                                        Click="BrowseButton_Click"
+                                        IsVisible="False"/>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- Icon Selection -->
+                        <StackPanel Spacing="6">
+                            <TextBlock Classes="Body" Text="图标：" FontWeight="SemiBold"/>
+                            <WrapPanel>
+                                <Button x:Name="Icon1" Content="&#xf0c1;" Tag="&#xf0c1;" FontFamily="{DynamicResource FontAwesome}" Click="IconButton_Click" Classes="Icon" Width="40" Height="40" Margin="5"/>
+                                <Button x:Name="Icon2" Content="&#xf015;" Tag="&#xf015;" FontFamily="{DynamicResource FontAwesome}" Click="IconButton_Click" Classes="Icon" Width="40" Height="40" Margin="5"/>
+                                <Button x:Name="Icon3" Content="&#xf07c;" Tag="&#xf07c;" FontFamily="{DynamicResource FontAwesome}" Click="IconButton_Click" Classes="Icon" Width="40" Height="40" Margin="5"/>
+                                <Button x:Name="Icon4" Content="&#xf121;" Tag="&#xf121;" FontFamily="{DynamicResource FontAwesome}" Click="IconButton_Click" Classes="Icon" Width="40" Height="40" Margin="5"/>
+                                <Button x:Name="Icon5" Content="&#xf09b;" Tag="&#xf09b;" FontFamily="{DynamicResource FontAwesome}" Click="IconButton_Click" Classes="Icon" Width="40" Height="40" Margin="5"/>
+                                <Button x:Name="Icon6" Content="&#xf1b9;" Tag="&#xf1b9;" FontFamily="{DynamicResource FontAwesome}" Click="IconButton_Click" Classes="Icon" Width="40" Height="40" Margin="5"/>
+                                <Button x:Name="Icon7" Content="&#xf013;" Tag="&#xf013;" FontFamily="{DynamicResource FontAwesome}" Click="IconButton_Click" Classes="Icon" Width="40" Height="40" Margin="5"/>
+                                <Button x:Name="Icon8" Content="&#xf002;" Tag="&#xf002;" FontFamily="{DynamicResource FontAwesome}" Click="IconButton_Click" Classes="Icon" Width="40" Height="40" Margin="5"/>
+                                <Button x:Name="Icon9" Content="&#xf120;" Tag="&#xf120;" FontFamily="{DynamicResource FontAwesome}" Click="IconButton_Click" Classes="Icon" Width="40" Height="40" Margin="5"/>
+                                <Button x:Name="Icon10" Content="&#xf1c0;" Tag="&#xf1c0;" FontFamily="{DynamicResource FontAwesome}" Click="IconButton_Click" Classes="Icon" Width="40" Height="40" Margin="5"/>
+                            </WrapPanel>
+                            <Border Background="#F5F7FA" Padding="15" CornerRadius="8" Margin="0,10,0,0">
+                                <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+                                    <TextBlock Classes="Body" Text="预览：" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="SelectedIconPreview"
+                                               FontFamily="{DynamicResource FontAwesome}"
+                                               FontSize="28"
+                                               Foreground="#2D7DFF"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Buttons -->
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,20,0,0">
+                    <Button Content="取消" Classes="Secondary" Click="CancelButton_Click"/>
+                    <Button x:Name="SubmitButton" Content="添加" Classes="Primary" Click="AddButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+
+</Window>

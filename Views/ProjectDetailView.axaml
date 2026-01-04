@@ -1,0 +1,383 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:project_manager.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="700"
+             x:Class="project_manager.Views.ProjectDetailView"
+             x:DataType="vm:ProjectDetailViewModel">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="White" Padding="30,15" BoxShadow="0 2 10 0 #10000000">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0"
+                        FontFamily="{DynamicResource FontAwesome}"
+                        Content="&#xf104; 返回"
+                        Classes="Secondary"
+                        VerticalAlignment="Center"
+                        Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).BackToListCommand}" />
+
+                <StackPanel Grid.Column="1" Margin="20,0,0,0">
+                    <TextBlock Classes="Title" Text="{Binding Project.Name}" />
+                    <TextBlock Classes="Body" Text="{Binding Project.Path}" Margin="0,4,0,0" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                    <Button FontFamily="{DynamicResource FontAwesome}" 
+                            Content="&#xf07c;" 
+                            Classes="Icon"
+                            ToolTip.Tip="浏览"
+                            Command="{Binding OpenFolderCommand}" />
+                    <Button FontFamily="{DynamicResource FontAwesome}" 
+                            Content="&#xf120;" 
+                            Classes="Icon" 
+                            ToolTip.Tip="终端"
+                            Command="{Binding OpenTerminalCommand}" />
+                    <Button FontFamily="{DynamicResource FontAwesome}" 
+                            Content="&#xf56e;" 
+                            Classes="Icon"
+                            ToolTip.Tip="导出" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Tabs Content -->
+        <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedTabIndex}" Padding="20,15">
+            <TabItem Header="文档库">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="250" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Document List -->
+                    <Border Grid.Column="0" Background="White"
+                            Padding="0"
+                            CornerRadius="12"
+                            BorderBrush="#E1E8ED"
+                            BorderThickness="0,0,1,0">
+                        <Grid RowDefinitions="Auto,*">
+
+                            <!-- <TextBlock Classes="Subtitle" Text="Documents" FontSize="16"/> -->
+                            <Button Grid.Row="0" HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalContentAlignment="Center"
+                                    FontFamily="{DynamicResource FontAwesome}"
+                                    Content="&#x2b; 添加文档"
+                                    Classes="Primary"
+                                    Margin="10, 10, 10 , 0"
+                                    Command="{Binding AddDocumentCommand}" />
+
+
+                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                <ItemsControl ItemsSource="{Binding Project.Documents}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Padding="10" Cursor="Hand"
+                                                    BorderBrush="#E1E8ED"
+                                                    BorderThickness="0,0,0,1"
+                                                    Tapped="Document_Tapped">
+                                                <Grid>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                    </Grid.RowDefinitions>
+                                                    <TextBlock Grid.Row="0" Classes="Body" Text="{Binding Title}"
+                                                               FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Grid.Row="1" Classes="Body" FontSize="11"
+                                                               Foreground="#7F8C8D" Margin="0,5,0,0">
+                                                        <Run Text="Updated:" />
+                                                        <Run Text="{Binding UpdatedAt, StringFormat={}{0:MM/dd/yyyy}}" />
+                                                    </TextBlock>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+
+                            <StackPanel Grid.Row="1">
+                                <Border Padding="20" IsVisible="{Binding !Project.Documents.Count}">
+                                    <TextBlock Classes="Body" Text="还没有文档!" TextAlignment="Center" />
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Document Editor (Placeholder) -->
+                    <Border Grid.Column="1" Padding="15, 0">
+                        <Grid>
+                            <StackPanel Spacing="12"
+                                        IsVisible="{Binding SelectedDocument, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <TextBox Watermark="文档标题" Text="{Binding SelectedDocument.Title}" FontSize="18"
+                                         FontWeight="Bold" />
+                                <TextBox Text="{Binding SelectedDocument.Content}"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         Height="350"
+                                         FontFamily="Consolas" />
+
+                                <Button HorizontalAlignment="Right" Content="保存" Classes="Primary" />
+                            </StackPanel>
+
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
+                                        IsVisible="{Binding SelectedDocument, Converter={x:Static ObjectConverters.IsNull}}">
+                                <TextBlock Classes="Body" Text="Select a document to edit" TextAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Git">
+                <ScrollViewer>
+                    <StackPanel Spacing="15">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Classes="Subtitle" Text="Git Repository Status" />
+                            <Button Grid.Column="1" Content="Refresh" Classes="Secondary"
+                                    Command="{Binding LoadGitStatusCommand}" />
+                        </Grid>
+
+                        <Border Classes="Card" Padding="30"
+                                IsVisible="{Binding GitStatus, Converter={x:Static ObjectConverters.IsNull}}">
+                            <TextBlock Classes="Body" Text="Not a Git repository or Git is not initialized." />
+                        </Border>
+
+                        <StackPanel Spacing="12"
+                                    IsVisible="{Binding GitStatus, Converter={x:Static ObjectConverters.IsNotNull}}">
+                            <!-- Current Branch -->
+                            <Border Classes="Card" Padding="15">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Classes="Body" Text="Current Branch:" FontWeight="Bold"
+                                               Margin="0,0,10,0" />
+                                    <TextBlock Grid.Column="1" Classes="Body" Text="{Binding GitStatus.CurrentBranch}" />
+                                </Grid>
+                            </Border>
+
+                            <!-- Status -->
+                            <Border Classes="Card" Padding="20">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Classes="Subtitle" Text="Status" FontSize="16" />
+                                    <TextBlock Classes="Body" IsVisible="{Binding GitStatus.IsClean}">
+                                        <Run Text="✓ Working directory is clean" Foreground="#6BCF7F" />
+                                    </TextBlock>
+                                    <TextBlock Classes="Body" IsVisible="{Binding !GitStatus.IsClean}">
+                                        <Run Text="⚠ Working directory has changes" Foreground="#FFC048" />
+                                    </TextBlock>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Latest Commit -->
+                            <Border Classes="Card" Padding="20">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Classes="Subtitle" Text="Latest Commit" FontSize="16" />
+                                    <TextBlock Classes="Body" Text="{Binding GitStatus.LatestCommitMessage}" />
+                                    <TextBlock Classes="Body" Foreground="#7F8C8D">
+                                        <Run Text="by" />
+                                        <Run Text="{Binding GitStatus.LatestCommitAuthor}" />
+                                        <Run Text="(" />
+                                        <Run Text="{Binding GitStatus.LatestCommitSha}" />
+                                        <Run Text=")" />
+                                    </TextBlock>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Changes -->
+                            <Border Classes="Card" Padding="20" IsVisible="{Binding GitStatus.ModifiedFiles.Count}">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Classes="Subtitle" Text="Modified Files" FontSize="16" />
+                                    <ItemsControl ItemsSource="{Binding GitStatus.ModifiedFiles}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Classes="Body" Text="{Binding}" Foreground="#FFC048"
+                                                           Margin="0,2" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="账密">
+                <ScrollViewer>
+                    <StackPanel Spacing="15">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Classes="Subtitle" Text="Sensitive Information" />
+                            <Button Grid.Column="1" Content="+ Add Credential" Classes="Primary" />
+                        </Grid>
+
+                        <Border Classes="Card" Padding="20" IsVisible="{Binding !Project.Credentials.Count}">
+                            <StackPanel Spacing="8" HorizontalAlignment="Center">
+                                <TextBlock Classes="Body" Text="🔒 Secure Credential Storage" TextAlignment="Center"
+                                           FontWeight="Bold" />
+                                <TextBlock Classes="Body"
+                                           Text="Store database connections, Redis info, admin panels, and other sensitive data securely."
+                                           TextAlignment="Center" />
+                                <TextBlock Classes="Body" Text="All data is encrypted with AES-256 encryption."
+                                           TextAlignment="Center" Foreground="#7F8C8D" />
+                            </StackPanel>
+                        </Border>
+
+                        <ItemsControl ItemsSource="{Binding Project.Credentials}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Classes="Card" Padding="15" Margin="0,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border Grid.Column="0" Width="40" Height="40" CornerRadius="20"
+                                                    Background="#FF6B9D" VerticalAlignment="Center">
+                                                <TextBlock Text="🔒" FontSize="20" HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center" />
+                                            </Border>
+
+                                            <StackPanel Grid.Column="1" Margin="15,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock Classes="Subtitle" Text="{Binding Name}" FontSize="16" />
+                                                <TextBlock Classes="Body" Foreground="#7F8C8D">
+                                                    <Run Text="Type:" />
+                                                    <Run Text="{Binding Type}" />
+                                                </TextBlock>
+                                            </StackPanel>
+
+                                            <Button Grid.Column="2" Content="View" Classes="Primary" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="文件占用">
+                <ScrollViewer>
+                    <StackPanel Spacing="15">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Classes="Subtitle" Text="Disk Usage Analysis" />
+                            <Button Grid.Column="1" Content="Analyze" Classes="Secondary"
+                                    Command="{Binding LoadDiskUsageCommand}" />
+                        </Grid>
+
+                        <Border Classes="Card" Padding="30"
+                                IsVisible="{Binding DiskUsage, Converter={x:Static ObjectConverters.IsNull}}">
+                            <TextBlock Classes="Body" Text="Click 'Analyze' to start disk usage analysis." />
+                        </Border>
+
+                        <StackPanel Spacing="15"
+                                    IsVisible="{Binding DiskUsage, Converter={x:Static ObjectConverters.IsNotNull}}">
+                            <!-- Total Size -->
+                            <Border Classes="Card" Padding="20">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Classes="Body" Text="Total Size:" FontWeight="Bold"
+                                               Margin="0,0,10,0" />
+                                    <TextBlock Grid.Column="1" Classes="Subtitle" Text="{Binding DiskUsage.TotalSize}" />
+                                </Grid>
+                            </Border>
+
+                            <!-- File Types -->
+                            <Border Classes="Card" Padding="20">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Classes="Subtitle" Text="Top File Types" FontSize="16" />
+                                    <ItemsControl ItemsSource="{Binding DiskUsage.FileTypeUsages}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Padding="10" Margin="0,5">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="100" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Classes="Body"
+                                                                   Text="{Binding Extension}" FontWeight="Bold" />
+                                                        <ProgressBar Grid.Column="1" Value="{Binding Percentage}"
+                                                                     Minimum="0" Maximum="100" Height="20"
+                                                                     Margin="10,0" />
+                                                        <TextBlock Grid.Column="2" Classes="Body" Text="{Binding Size}"
+                                                                   Margin="10,0" />
+                                                        <TextBlock Grid.Column="3" Classes="Body">
+                                                            <Run Text="{Binding Percentage, StringFormat={}{0:F1}}" />
+                                                            <Run Text="%" />
+                                                        </TextBlock>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Largest Folders -->
+                            <Border Classes="Card" Padding="20">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Classes="Subtitle" Text="Largest Folders" FontSize="16" />
+                                    <ItemsControl ItemsSource="{Binding DiskUsage.LargestFolders}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Padding="10" Margin="0,5">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Classes="Body" Text="{Binding Path}"
+                                                                   TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Grid.Column="1" Classes="Body" Text="{Binding Size}"
+                                                                   Margin="20,0,0,0" />
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+
+        </TabControl>
+    </Grid>
+
+</UserControl>

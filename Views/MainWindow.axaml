@@ -1,0 +1,387 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:project_manager.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="700"
+        x:Class="project_manager.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/Images/avalonia-logo.ico"
+        Title="Project Manager"
+        Width="1200" Height="700"
+        MinWidth="800" MinHeight="600"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="-1"
+        SystemDecorations="None"
+        TransparencyLevelHint="AcrylicBlur"
+        Background="Transparent">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <Border Background="#F5F7FA" CornerRadius="10" ClipToBounds="True" Margin="5" BorderBrush="#4834DF">
+        <Grid>
+            <Grid>
+                <!-- Custom Title Bar -->
+                <Border Height="40"
+                        Background="#2D7DFF"
+                        VerticalAlignment="Top"
+                        ZIndex="1000"
+                        BoxShadow="0 2 10 0 #10000000"
+                        PointerPressed="TitleBar_PointerPressed">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" Margin="15,0">
+                            <TextBlock FontFamily="{DynamicResource FontAwesome}" Text="&#xf0ae;"
+                                       FontSize="18" Foreground="White" VerticalAlignment="Center" />
+                            <TextBlock Text="项目管理"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="White"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="0">
+                            <Button FontFamily="{DynamicResource FontAwesome}" Content="&#xf068;"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalContentAlignment="Center"
+                                    Width="46" Height="40"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Foreground="White"
+                                    FontSize="16"
+                                    Click="MinimizeWindow">
+                                <Button.Styles>
+                                    <Style Selector="Button:pointerover">
+                                        <Setter Property="Background" Value="#F0F0F0" />
+                                    </Style>
+                                </Button.Styles>
+                            </Button>
+                            <Button FontFamily="{DynamicResource FontAwesome}" Content="&#xf065;"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalContentAlignment="Center"
+                                    Width="46" Height="40"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Foreground="White"
+                                    FontSize="14"
+                                    Click="MaximizeWindow">
+                                <Button.Styles>
+                                    <Style Selector="Button:pointerover">
+                                        <Setter Property="Background" Value="#F0F0F0" />
+                                    </Style>
+                                </Button.Styles>
+                            </Button>
+                            <Button FontFamily="{DynamicResource FontAwesome}" Content="&#xf00d;"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalContentAlignment="Center"
+                                    Width="46" Height="40"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Foreground="White"
+                                    FontSize="14"
+                                    Click="CloseWindow">
+                                <Button.Styles>
+                                    <Style Selector="Button:pointerover">
+                                        <Setter Property="Background" Value="#FF6348" />
+                                        <Setter Property="Foreground" Value="White" />
+                                    </Style>
+                                </Button.Styles>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Main Content with Top Margin -->
+                <Grid Margin="0,40,0,0">
+                    <!-- Project List View -->
+                    <Grid IsVisible="{Binding !IsProjectDetailVisible}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Header -->
+                        <Border Grid.Row="0" Padding="15,10,15,8" Background="White" BorderBrush="#E1E8ED" BorderThickness="0,0,0,1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Column="0"
+                                           Classes="Subtitle"
+                                           Text="我的项目"
+                                           FontSize="15"
+                                           FontWeight="SemiBold"
+                                           VerticalAlignment="Center"/>
+
+                                <Button Grid.Column="1"
+                                        FontFamily="{DynamicResource FontAwesome}"
+                                        Classes="Primary"
+                                        Content="&#x2b; 添加"
+                                        Padding="12,6"
+                                        Command="{Binding AddProjectCommand}"
+                                        VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Shortcuts Bar -->
+                        <Border Grid.Row="1"
+                                Margin="15,10,15,8"
+                                Padding="1"
+                                BorderBrush="#D1D5DB"
+                                BorderThickness="2"
+                                CornerRadius="6"
+                                Background="Transparent">
+                            <Border Padding="10"
+                                    Background="#FAFBFC"
+                                    CornerRadius="5">
+                                <StackPanel Spacing="6">
+                                <Grid>
+                                    <TextBlock Classes="Body"
+                                               Text="快捷方式"
+                                               FontSize="13"
+                                               FontWeight="SemiBold"
+                                               Foreground="#6B7280" />
+                                    <Button FontFamily="{DynamicResource FontAwesome}"
+                                            Content="&#x2b;"
+                                            Width="24" Height="24"
+                                            FontSize="12"
+                                            Background="#4834DF"
+                                            Foreground="White"
+                                            BorderThickness="0"
+                                            CornerRadius="12"
+                                            Command="{Binding AddShortcutCommand}"
+                                            HorizontalAlignment="Right"
+                                            Padding="0"
+                                            ToolTip.Tip="添加快捷方式">
+                                        <Button.Styles>
+                                            <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                                <Setter Property="Background" Value="#3d2bc7"/>
+                                            </Style>
+                                        </Button.Styles>
+                                    </Button>
+                                </Grid>
+
+                                <!-- Horizontal Scrolling Shortcuts -->
+                                <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                                              VerticalScrollBarVisibility="Disabled"
+                                              IsVisible="{Binding Shortcuts.Count}">
+                                    <ItemsControl ItemsSource="{Binding Shortcuts}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal" Spacing="10" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Background="White"
+                                                        Width="110"
+                                                        Height="70"
+                                                        Padding="8"
+                                                        CornerRadius="8"
+                                                        BorderBrush="#E1E8ED"
+                                                        BorderThickness="1"
+                                                        Cursor="Hand"
+                                                        PointerPressed="Shortcut_Click">
+                                                    <Border.Styles>
+                                                        <Style Selector="Border:pointerover">
+                                                            <Setter Property="BorderBrush" Value="#4834DF"/>
+                                                            <Setter Property="Background" Value="#F8F9FA"/>
+                                                        </Style>
+                                                    </Border.Styles>
+                                                    <Border.ContextMenu>
+                                                        <ContextMenu>
+                                                            <MenuItem Header="编辑"
+                                                                      Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).EditShortcutCommand}"
+                                                                      CommandParameter="{Binding}" />
+                                                            <MenuItem Header="删除"
+                                                                      Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).DeleteShortcutCommand}"
+                                                                      CommandParameter="{Binding}" />
+                                                        </ContextMenu>
+                                                    </Border.ContextMenu>
+
+                                                    <Grid>
+                                                        <!-- Delete Button -->
+                                                        <Button FontFamily="{DynamicResource FontAwesome}"
+                                                                Content="&#xf00d;"
+                                                                Width="16" Height="16"
+                                                                FontSize="8"
+                                                                Background="#FF6348"
+                                                                Foreground="White"
+                                                                BorderThickness="0"
+                                                                CornerRadius="8"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Top"
+                                                                Margin="-4,-4,0,0"
+                                                                Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).DeleteShortcutCommand}"
+                                                                CommandParameter="{Binding}"
+                                                                ToolTip.Tip="删除"
+                                                                Padding="0"
+                                                                Cursor="Hand">
+                                                            <Button.Styles>
+                                                                <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                                                    <Setter Property="Background" Value="#e55a42"/>
+                                                                </Style>
+                                                            </Button.Styles>
+                                                        </Button>
+
+                                                        <StackPanel Spacing="5" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                        <!-- Icon Circle -->
+                                                        <Border Width="28" Height="28"
+                                                                CornerRadius="14"
+                                                                Background="#E8F0FF"
+                                                                HorizontalAlignment="Center">
+                                                            <TextBlock
+                                                                FontFamily="{DynamicResource FontAwesome}"
+                                                                Text="{Binding IconCode}"
+                                                                FontSize="13"
+                                                                Foreground="#2D7DFF"
+                                                                HorizontalAlignment="Center"
+                                                                VerticalAlignment="Center" />
+                                                        </Border>
+
+                                                        <!-- Name -->
+                                                        <TextBlock Text="{Binding Name}"
+                                                                   FontSize="11"
+                                                                   FontWeight="SemiBold"
+                                                                   TextAlignment="Center"
+                                                                   TextTrimming="CharacterEllipsis"
+                                                                   MaxWidth="94" />
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                                </StackPanel>
+                            </Border>
+                        </Border>
+
+                        <!-- Projects List -->
+                        <ScrollViewer Grid.Row="2" Padding="0">
+                            <ItemsControl ItemsSource="{Binding Projects}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="White"
+                                                BorderBrush="#E1E8ED"
+                                                BorderThickness="0,0,0,1"
+                                                Padding="15,10"
+                                                Cursor="Hand">
+                                            <Border.Styles>
+                                                <Style Selector="Border:pointerover">
+                                                    <Setter Property="Background" Value="#F8F9FA" />
+                                                </Style>
+                                            </Border.Styles>
+
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <!-- Project Icon -->
+                                                <Border Grid.Column="0"
+                                                        Width="40" Height="40"
+                                                        CornerRadius="6"
+                                                        Background="{Binding IconColor}"
+                                                        VerticalAlignment="Center"
+                                                        Margin="0,0,12,0">
+                                                    <TextBlock
+                                                        Text="{Binding Name, Converter={StaticResource InitialConverter}}"
+                                                        Foreground="White"
+                                                        FontSize="16"
+                                                        FontWeight="Bold"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center" />
+                                                </Border>
+
+                                                <!-- Project Info -->
+                                                <StackPanel Grid.Column="1"
+                                                            VerticalAlignment="Center"
+                                                            Spacing="2">
+                                                    <TextBlock Classes="Subtitle"
+                                                               Text="{Binding Name}"
+                                                               FontSize="14"
+                                                               FontWeight="SemiBold" />
+                                                    <TextBlock Classes="Body"
+                                                               Text="{Binding Description}"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               Foreground="#7F8C8D"
+                                                               FontSize="12" />
+                                                </StackPanel>
+
+                                                <!-- Actions -->
+                                                <StackPanel Grid.Column="2"
+                                                            Orientation="Horizontal"
+                                                            Spacing="6"
+                                                            VerticalAlignment="Center">
+                                                    <Button Content="打开"
+                                                            Classes="Primary"
+                                                            Padding="10,5"
+                                                            FontSize="12"
+                                                            Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SelectProjectCommand}"
+                                                            CommandParameter="{Binding}" />
+                                                    <Button Content="终端"
+                                                            Classes="Secondary"
+                                                            Padding="10,5"
+                                                            FontSize="12"
+                                                            Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).OpenTerminalCommand}"
+                                                            CommandParameter="{Binding}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+
+                    <!-- Project Detail View -->
+                    <ContentControl IsVisible="{Binding IsProjectDetailVisible}"
+                                    Content="{Binding ProjectDetailViewModel}" />
+                </Grid>
+            </Grid>
+
+            <!-- Resize Grips -->
+            <Grid Name="ResizeGrid">
+                <!-- Top -->
+                <Border Height="5" VerticalAlignment="Top" Background="Transparent" Cursor="SizeNorthSouth"
+                        PointerPressed="TopBorder_PointerPressed" />
+                <!-- Bottom -->
+                <Border Height="5" VerticalAlignment="Bottom" Background="Transparent" Cursor="SizeNorthSouth"
+                        PointerPressed="BottomBorder_PointerPressed" />
+                <!-- Left -->
+                <Border Width="5" HorizontalAlignment="Left" Background="Transparent" Cursor="SizeWestEast"
+                        PointerPressed="LeftBorder_PointerPressed" />
+                <!-- Right -->
+                <Border Width="5" HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWestEast"
+                        PointerPressed="RightBorder_PointerPressed" />
+
+                <!-- Corners -->
+                <Border Width="10" Height="10" VerticalAlignment="Top" HorizontalAlignment="Left"
+                        Background="Transparent" Cursor="TopLeftCorner" PointerPressed="TopLeftCorner_PointerPressed" />
+                <Border Width="10" Height="10" VerticalAlignment="Top" HorizontalAlignment="Right"
+                        Background="Transparent" Cursor="TopRightCorner" PointerPressed="TopRightCorner_PointerPressed" />
+                <Border Width="10" Height="10" VerticalAlignment="Bottom" HorizontalAlignment="Left"
+                        Background="Transparent" Cursor="BottomLeftCorner"
+                        PointerPressed="BottomLeftCorner_PointerPressed" />
+                <Border Width="10" Height="10" VerticalAlignment="Bottom" HorizontalAlignment="Right"
+                        Background="Transparent" Cursor="BottomRightCorner"
+                        PointerPressed="BottomRightCorner_PointerPressed" />
+            </Grid>
+        </Grid>
+    </Border>
+
+</Window>

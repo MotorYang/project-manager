@@ -1,0 +1,98 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:project_manager.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="400"
+        x:Class="project_manager.Views.AddProjectDialog"
+        Title="Add New Project"
+        Width="500" Height="450"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="-1"
+        SystemDecorations="None"
+        Background="Transparent">
+
+    <Border Background="White" CornerRadius="15" Margin="0">
+        <Grid>
+            <!-- Custom Title Bar -->
+            <Border Height="40"
+                    Background="#2D7DFF"
+                    VerticalAlignment="Top"
+                    PointerPressed="TitleBar_PointerPressed">
+                <Grid>
+                    <TextBlock Text="&#x2b; 添加新项目"
+                               FontFamily="{DynamicResource FontAwesome}"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="20,0"/>
+
+                    <Button FontFamily="{DynamicResource FontAwesome}" Content="&#xf00d;"
+                            Width="40" Height="40"
+                            HorizontalAlignment="Right"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="White"
+                            FontSize="14"
+                            Click="CloseButton_Click">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                <Setter Property="Foreground" Value="White"/>
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Content -->
+            <Grid Margin="25,52,25,25">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Form -->
+                <StackPanel Grid.Row="0" Spacing="15">
+            <StackPanel Spacing="6">
+                <TextBlock Classes="Body" Text="名称：" FontWeight="SemiBold"/>
+                <TextBox x:Name="NameTextBox" Watermark="输入项目名称..."/>
+            </StackPanel>
+
+            <StackPanel Spacing="6">
+                <TextBlock Classes="Body" Text="路径：" FontWeight="SemiBold"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="PathTextBox" Grid.Column="0" Watermark="选择项目路径..." IsReadOnly="True"/>
+                    <Button Grid.Column="1" Content="浏览" Classes="Secondary" Margin="8,0,0,0" Click="BrowseButton_Click"/>
+                </Grid>
+            </StackPanel>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="Body" Text="说明（可选）：" FontWeight="SemiBold"/>
+                        <TextBox x:Name="DescriptionTextBox"
+                                 Watermark="输入项目说明..."
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 Height="80"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Buttons -->
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,20,0,0">
+                    <Button Content="取消" Classes="Secondary" Click="CancelButton_Click"/>
+                    <Button Content="添加" Classes="Primary" Click="AddButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+
+</Window>
