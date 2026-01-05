@@ -1,0 +1,60 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:project_manager.ViewModels"
+        x:Class="project_manager.Views.ConfirmDialog"
+        x:DataType="vm:ConfirmDialogViewModel"
+        Title="Confirm Dialog"
+        Width="420"
+        CanResize="False"
+        SizeToContent="Height"
+        MaxHeight="900"
+        WindowStartupLocation="CenterOwner"
+        SystemDecorations="BorderOnly"
+        Background="#1E1E1E">
+
+    <Border Padding="20"
+            CornerRadius="10"
+            Background="#252526">
+
+        <StackPanel Spacing="16">
+
+            <!-- 标题 -->
+            <TextBlock Text="{Binding Title}"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Foreground="White" />
+
+            <!-- 内容 -->
+            <TextBlock Text="{Binding Message}"
+                       TextWrapping="Wrap"
+                       Foreground="#D0D0D0" />
+
+            <!-- 按钮 -->
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Spacing="10">
+
+                <!-- 否 -->
+                <Button Content="否"
+                        MinWidth="80"
+                        IsDefault="True"
+                        HorizontalContentAlignment="Center"
+                        Command="{Binding CancelCommand}"
+                        Background="#3C3C3C"
+                        Foreground="White" />
+
+                <!-- 是 #E64C4C -->
+                <Button Content="是"
+                        MinWidth="80"
+                        IsCancel="True"
+                        HorizontalContentAlignment="Center"
+                        Command="{Binding ConfirmCommand}"
+                        Classes="Danger">
+                </Button>
+
+
+            </StackPanel>
+
+        </StackPanel>
+    </Border>
+</Window>

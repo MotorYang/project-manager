@@ -1,13 +1,25 @@
 using System;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace project_manager.Models;
 
-public class DocumentModel
+public partial class DocumentModel : ObservableObject
 {
-    public Guid Id { get; set; } = Guid.NewGuid();
-    public string Title { get; set; } = string.Empty;
-    public string Content { get; set; } = string.Empty;
-    public DateTime CreatedAt { get; set; } = DateTime.Now;
-    public DateTime UpdatedAt { get; set; } = DateTime.Now;
-    public Guid ProjectId { get; set; }
+    [ObservableProperty]
+    private Guid _id = Guid.NewGuid();
+
+    [ObservableProperty]
+    private string _title = string.Empty;
+
+    [ObservableProperty]
+    private string _content = string.Empty;
+
+    [ObservableProperty]
+    private DateTime _createdAt = DateTime.Now;
+
+    [ObservableProperty]
+    private DateTime _updatedAt = DateTime.Now;
+
+    [ObservableProperty]
+    private Guid _projectId;
 }

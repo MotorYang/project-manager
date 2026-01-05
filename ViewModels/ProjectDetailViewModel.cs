@@ -1,8 +1,5 @@
-using System;
-using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
-using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -20,6 +17,7 @@ public partial class ProjectDetailViewModel : ViewModelBase
     private readonly DocumentService _documentService;
     private readonly CredentialService _credentialService;
     private readonly ProjectService _projectService;
+    private readonly MarkdownRenderService _markdownRenderService;
 
     [ObservableProperty]
     private ProjectModel? _project;
@@ -42,6 +40,8 @@ public partial class ProjectDetailViewModel : ViewModelBase
     [ObservableProperty]
     private DocumentModel? _selectedDocument;
 
+    public string PreviewContent => _markdownRenderService.RenderToFormattedText(SelectedDocument?.Content ?? "");
+
     public ProjectDetailViewModel()
     {
         _gitService = new GitService();
@@ -51,12 +51,23 @@ public partial class ProjectDetailViewModel : ViewModelBase
         _projectService = new ProjectService();
         _documentService = new DocumentService(_projectService);
         _credentialService = new CredentialService(_projectService, _encryptionService);
+        _markdownRenderService = new MarkdownRenderService();
     }
 
     public ProjectDetailViewModel(ProjectModel project) : this()
     {
         Project = project;
         _ = LoadGitStatusAsync();
+
+        // 默认选中第一个文档
+        if (Project.Documents.Count > 0)
+        {
+            SelectedDocument = Project.Documents[0];
+            if (SelectedDocument != null)
+            {
+                SelectedDocument.PropertyChanged += OnSelectedDocumentPropertyChanged;
+            }
+        }
     }
 
     [RelayCommand]
@@ -120,8 +131,11 @@ public partial class ProjectDetailViewModel : ViewModelBase
     {
         if (Project == null) return;
 
-        var doc = _documentService.CreateDocument(Project.Id, "New Document", "# New Document\n\nStart writing...");
+        var doc = _documentService.CreateDocument(Project.Id, "新文档", "# 新文档\n\n开始编辑...");
         Project.Documents.Add(doc);
+
+        // 自动选中新创建的文档
+        SelectDocumentCommand.Execute(doc);
     }
 
     [RelayCommand]
@@ -129,14 +143,71 @@ public partial class ProjectDetailViewModel : ViewModelBase
     {
         if (Project == null) return;
 
+        // 取消订阅被删除文档的事件
+        if (document != null)
+        {
+            document.PropertyChanged -= OnSelectedDocumentPropertyChanged;
+        }
+
+        // 记录当前文档在列表中的索引
+        var index = Project.Documents.IndexOf(document);
+        var wasSelected = SelectedDocument == document;
+
+        // 删除文档
         _documentService.DeleteDocument(Project.Id, document.Id);
         Project.Documents.Remove(document);
+
+        // 如果删除的是当前选中的文档，自动选中其他文档
+        if (wasSelected && Project.Documents.Count > 0)
+        {
+            // 优先选择同位置的文档，如果没有则选择前一个
+            var newIndex = index < Project.Documents.Count ? index : Project.Documents.Count - 1;
+            SelectDocumentCommand.Execute(Project.Documents[newIndex]);
+        }
+        else if (Project.Documents.Count == 0)
+        {
+            // 如果没有文档了，清空选中
+            SelectedDocument = null;
+        }
     }
 
     [RelayCommand]
     private void SelectDocument(DocumentModel document)
     {
+        // Unsubscribe from previous document's property changes
+        if (SelectedDocument != null)
+        {
+            SelectedDocument.PropertyChanged -= OnSelectedDocumentPropertyChanged;
+        }
+
         SelectedDocument = document;
+
+        // Subscribe to new document's property changes
+        if (SelectedDocument != null)
+        {
+            SelectedDocument.PropertyChanged += OnSelectedDocumentPropertyChanged;
+        }
+    }
+
+    private void OnSelectedDocumentPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(DocumentModel.Content))
+        {
+            OnPropertyChanged(nameof(PreviewContent));
+        }
+    }
+
+    [RelayCommand]
+    private void SaveDocument()
+    {
+        if (Project == null || SelectedDocument == null) return;
+
+        _documentService.UpdateDocument(Project.Id, SelectedDocument.Id, SelectedDocument.Title, SelectedDocument.Content);
+    }
+
+    partial void OnSelectedDocumentChanged(DocumentModel? value)
+    {
+        OnPropertyChanged(nameof(PreviewContent));
     }
 
     partial void OnSelectedTabIndexChanged(int value)

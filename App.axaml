@@ -11,6 +11,8 @@
         <FontFamily x:Key="FontAwesome">avares://project-manager/Assets/Fonts/Font Awesome 7 Free-Solid-900.otf#Font Awesome 7 Free Solid</FontFamily>
         <SolidColorBrush  x:Key="PrimaryColor">#2D7DFF</SolidColorBrush>
         <SolidColorBrush  x:Key="PrimaryColorHover">#1A6BEB</SolidColorBrush>
+        <SolidColorBrush  x:Key="DangerColor">#FF6348</SolidColorBrush>
+        <SolidColorBrush  x:Key="DangerColorHover">#EE5A42</SolidColorBrush>
     </Application.Resources>
 
     <Application.DataTemplates>

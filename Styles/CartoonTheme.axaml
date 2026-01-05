@@ -66,10 +66,8 @@
     </Style>
 
     <Style Selector="Button.Danger">
-        <Setter Property="Background" Value="#FF6348"/>
+        <Setter Property="Background" Value="{DynamicResource DangerColor}"/>
         <Setter Property="Foreground" Value="White"/>
-        <Setter Property="CornerRadius" Value="15"/>
-        <Setter Property="Padding" Value="16,8"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Cursor" Value="Hand"/>
@@ -81,11 +79,11 @@
     </Style>
 
     <Style Selector="Button.Danger:pointerover /template/ ContentPresenter">
-        <Setter Property="Background" Value="#ee5a42"/>
+        <Setter Property="Background" Value="{DynamicResource DangerColorHover}"/>
     </Style>
 
     <Style Selector="Button.Danger:pressed /template/ ContentPresenter">
-        <Setter Property="Background" Value="#dd5138"/>
+        <Setter Property="Background" Value="{DynamicResource DangerColorHover}"/>
     </Style>
     
     <Style Selector="Button.Icon">

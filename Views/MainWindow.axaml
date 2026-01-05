@@ -154,8 +154,10 @@
                                     <Button FontFamily="{DynamicResource FontAwesome}"
                                             Content="&#x2b;"
                                             Width="24" Height="24"
+                                            VerticalContentAlignment="Center"
+                                            HorizontalContentAlignment="Center"
                                             FontSize="12"
-                                            Background="#4834DF"
+                                            Background="{DynamicResource PrimaryColor}"
                                             Foreground="White"
                                             BorderThickness="0"
                                             CornerRadius="12"
@@ -165,7 +167,7 @@
                                             ToolTip.Tip="添加快捷方式">
                                         <Button.Styles>
                                             <Style Selector="Button:pointerover /template/ ContentPresenter">
-                                                <Setter Property="Background" Value="#3d2bc7"/>
+                                                <Setter Property="Background" Value="{DynamicResource PrimaryColorHover}"/>
                                             </Style>
                                         </Button.Styles>
                                     </Button>
@@ -195,7 +197,7 @@
                                                         PointerPressed="Shortcut_Click">
                                                     <Border.Styles>
                                                         <Style Selector="Border:pointerover">
-                                                            <Setter Property="BorderBrush" Value="#4834DF"/>
+                                                            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryColor}"/>
                                                             <Setter Property="Background" Value="#F8F9FA"/>
                                                         </Style>
                                                     </Border.Styles>
@@ -214,6 +216,8 @@
                                                         <!-- Delete Button -->
                                                         <Button FontFamily="{DynamicResource FontAwesome}"
                                                                 Content="&#xf00d;"
+                                                                HorizontalContentAlignment="Center"
+                                                                VerticalContentAlignment="Center"
                                                                 Width="16" Height="16"
                                                                 FontSize="8"
                                                                 Background="#FF6348"
@@ -334,7 +338,7 @@
                                                             Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SelectProjectCommand}"
                                                             CommandParameter="{Binding}" />
                                                     <Button Content="终端"
-                                                            Classes="Secondary"
+                                                            Classes="Primary"
                                                             Padding="10,5"
                                                             FontSize="12"
                                                             Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).OpenTerminalCommand}"

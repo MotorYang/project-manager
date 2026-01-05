@@ -1,4 +1,6 @@
+using System;
 using System.Diagnostics;
+using System.IO;
 
 namespace project_manager.Services;
 
@@ -40,25 +42,25 @@ public class TerminalService
 
     public void OpenWindowsTerminal(string workingDirectory)
     {
-        if (!System.IO.Directory.Exists(workingDirectory))
-        {
+        if (!Directory.Exists(workingDirectory))
             return;
-        }
-
+        workingDirectory = workingDirectory.Trim().Trim('"');
         try
         {
-            var processStartInfo = new ProcessStartInfo
+            var psi = new ProcessStartInfo
             {
                 FileName = "wt.exe",
-                Arguments = $"-d \"{workingDirectory}\"",
-                UseShellExecute = true
+                Arguments = $"-d {workingDirectory}",
+                UseShellExecute = true,
+                WorkingDirectory = workingDirectory
             };
 
-            Process.Start(processStartInfo);
+            Process.Start(psi);
         }
         catch
         {
             OpenPowerShell(workingDirectory);
         }
     }
+
 }

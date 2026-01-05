@@ -6,6 +6,7 @@
         <entry key="App.axaml" value="project-manager.csproj" />
         <entry key="Styles/CartoonTheme.axaml" value="project-manager.csproj" />
         <entry key="Views/AddProjectDialog.axaml" value="project-manager.csproj" />
+        <entry key="Views/ConfirmDialog.axaml" value="project-manager.csproj" />
         <entry key="Views/MainWindow.axaml" value="project-manager.csproj" />
         <entry key="Views/ProjectDetailView.axaml" value="project-manager.csproj" />
       </map>

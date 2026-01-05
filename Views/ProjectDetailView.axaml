@@ -14,7 +14,7 @@
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <Border Grid.Row="0" Background="White" Padding="30,15" BoxShadow="0 2 10 0 #10000000">
+        <Border Grid.Row="0" Background="White" Padding="20,10" BoxShadow="0 2 10 0 #10000000">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
@@ -34,7 +34,7 @@
                     <TextBlock Classes="Body" Text="{Binding Project.Path}" Margin="0,4,0,0" />
                 </StackPanel>
 
-                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
                     <Button FontFamily="{DynamicResource FontAwesome}" 
                             Content="&#xf07c;" 
                             Classes="Icon"
@@ -54,7 +54,15 @@
         </Border>
 
         <!-- Tabs Content -->
-        <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedTabIndex}" Padding="20,15">
+        <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedTabIndex}" Padding="15,10">
+            <TabControl.Styles>
+                <Style Selector="TabControl">
+                    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                </Style>
+                <Style Selector="TabControl WrapPanel">
+                    <Setter Property="HorizontalAlignment" Value="Center"/>
+                </Style>
+            </TabControl.Styles>
             <TabItem Header="文档库">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -70,37 +78,90 @@
                             BorderThickness="0,0,1,0">
                         <Grid RowDefinitions="Auto,*">
 
-                            <!-- <TextBlock Classes="Subtitle" Text="Documents" FontSize="16"/> -->
-                            <Button Grid.Row="0" HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Center"
-                                    VerticalContentAlignment="Center"
-                                    FontFamily="{DynamicResource FontAwesome}"
-                                    Content="&#x2b; 添加文档"
-                                    Classes="Primary"
-                                    Margin="10, 10, 10 , 0"
-                                    Command="{Binding AddDocumentCommand}" />
-
-
-                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                            <Border Grid.Row="0" BorderBrush="#E1E8ED"
+                                    Padding="5"
+                                    BorderThickness="0,0,0,1">
+                                <Button HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        FontFamily="{DynamicResource FontAwesome}"
+                                        Content="&#x2b; 添加文档"
+                                        Background="{DynamicResource PrimaryColor}"
+                                        Margin="8,8,8,8"
+                                        Command="{Binding AddDocumentCommand}" >
+                                    <Button.Styles>
+                                        <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                            <Setter Property="Background" Value="{DynamicResource PrimaryColorHover}"/>
+                                        </Style>
+                                    </Button.Styles>
+                                </Button>
+                            </Border>
+                            
+                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" x:Name="DocumentScrollViewer">
                                 <ItemsControl ItemsSource="{Binding Project.Documents}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <Border Padding="10" Cursor="Hand"
+                                            <Border Padding="8"
                                                     BorderBrush="#E1E8ED"
                                                     BorderThickness="0,0,0,1"
+                                                    x:Name="DocumentItem"
+                                                    Cursor="Hand"
                                                     Tapped="Document_Tapped">
+                                                <Border.Styles>
+                                                    <Style Selector="Border">
+                                                        <Setter Property="Background" Value="Transparent"/>
+                                                    </Style>
+                                                    <Style Selector="Border:pointerover">
+                                                        <Setter Property="Background" Value="#F0F2F5"/>
+                                                    </Style>
+                                                    <Style Selector="Border.selected">
+                                                        <Setter Property="Background" Value="#E3F2FD"/>
+                                                    </Style>
+                                                </Border.Styles>
                                                 <Grid>
-                                                    <Grid.RowDefinitions>
-                                                        <RowDefinition Height="Auto" />
-                                                        <RowDefinition Height="Auto" />
-                                                    </Grid.RowDefinitions>
-                                                    <TextBlock Grid.Row="0" Classes="Body" Text="{Binding Title}"
-                                                               FontWeight="Bold" TextTrimming="CharacterEllipsis" />
-                                                    <TextBlock Grid.Row="1" Classes="Body" FontSize="11"
-                                                               Foreground="#7F8C8D" Margin="0,5,0,0">
-                                                        <Run Text="Updated:" />
-                                                        <Run Text="{Binding UpdatedAt, StringFormat={}{0:MM/dd/yyyy}}" />
-                                                    </TextBlock>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <!-- Document Info -->
+                                                    <Grid Grid.Column="0">
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                        </Grid.RowDefinitions>
+
+                                                        <TextBlock Grid.Row="0" Classes="Body" Text="{Binding Title}"
+                                                                   FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Grid.Row="1" Classes="Body" FontSize="11"
+                                                                   Foreground="#7F8C8D" Margin="0,5,0,0">
+                                                            <Run Text="Updated:" />
+                                                            <Run Text="{Binding UpdatedAt, StringFormat={}{0:MM/dd/yyyy}}" />
+                                                        </TextBlock>
+                                                    </Grid>
+
+                                                    <!-- Delete Button -->
+                                                    <Button Grid.Column="1"
+                                                            FontFamily="{DynamicResource FontAwesome}"
+                                                            Content="&#xf2ed;"
+                                                            Width="28"
+                                                            Height="28"
+                                                            Padding="0"
+                                                            Margin="4,0,0,0"
+                                                            VerticalAlignment="Center"
+                                                            HorizontalContentAlignment="Center"
+                                                            Background="Transparent"
+                                                            BorderThickness="0"
+                                                            Foreground="{DynamicResource DangerColor}"
+                                                            ToolTip.Tip="删除文档"
+                                                            Click="DeleteDocument_Click"
+                                                            Cursor="Hand">
+                                                        <Button.Styles>
+                                                            <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                                                <Setter Property="Foreground" Value="{DynamicResource DangerColorHover}"/>
+                                                            </Style>
+                                                        </Button.Styles>
+                                                    </Button>
                                                 </Grid>
                                             </Border>
                                         </DataTemplate>
@@ -109,32 +170,113 @@
                             </ScrollViewer>
 
                             <StackPanel Grid.Row="1">
-                                <Border Padding="20" IsVisible="{Binding !Project.Documents.Count}">
+                                <Border Padding="15" IsVisible="{Binding !Project.Documents.Count}">
                                     <TextBlock Classes="Body" Text="还没有文档!" TextAlignment="Center" />
                                 </Border>
                             </StackPanel>
                         </Grid>
                     </Border>
 
-                    <!-- Document Editor (Placeholder) -->
-                    <Border Grid.Column="1" Padding="15, 0">
+                    <!-- Document Editor with Split View -->
+                    <Border Grid.Column="1" Padding="12,0">
                         <Grid>
-                            <StackPanel Spacing="12"
-                                        IsVisible="{Binding SelectedDocument, Converter={x:Static ObjectConverters.IsNotNull}}">
-                                <TextBox Watermark="文档标题" Text="{Binding SelectedDocument.Title}" FontSize="18"
-                                         FontWeight="Bold" />
-                                <TextBox Text="{Binding SelectedDocument.Content}"
-                                         AcceptsReturn="True"
-                                         TextWrapping="Wrap"
-                                         Height="350"
-                                         FontFamily="Consolas" />
+                            <!-- Editor and Preview Grid -->
+                            <Grid IsVisible="{Binding SelectedDocument, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
 
-                                <Button HorizontalAlignment="Right" Content="保存" Classes="Primary" />
-                            </StackPanel>
+                                <!-- Document Title -->
+                                <TextBox Grid.Row="0"
+                                         Watermark="文档标题"
+                                         Text="{Binding SelectedDocument.Title}"
+                                         FontSize="18"
+                                         FontWeight="Bold"
+                                         Margin="0,0,0,10" />
 
+                                <!-- Split View: Editor | Preview -->
+                                <Grid Grid.Row="1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="8" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Left: Editor -->
+                                    <Border Grid.Column="0"
+                                            BorderBrush="#E1E8ED"
+                                            BorderThickness="1"
+                                            CornerRadius="4"
+                                            Background="White">
+                                        <Grid RowDefinitions="Auto,*">
+                                            <TextBlock Grid.Row="0"
+                                                       Text="编辑"
+                                                       FontWeight="SemiBold"
+                                                       Margin="10,8"
+                                                       Foreground="#666" />
+                                            <TextBox Grid.Row="1"
+                                                     Text="{Binding SelectedDocument.Content}"
+                                                     AcceptsReturn="True"
+                                                     TextWrapping="Wrap"
+                                                     FontFamily="Consolas"
+                                                     FontSize="13"
+                                                     Foreground="Black"
+                                                     CaretBrush="Black"
+                                                     Background="White"
+                                                     BorderThickness="0"
+                                                     Padding="10" />
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- Splitter -->
+                                    <GridSplitter Grid.Column="1"
+                                                  ResizeDirection="Columns"
+                                                  Background="Transparent" />
+
+                                    <!-- Right: Preview -->
+                                    <Border Grid.Column="2"
+                                            BorderBrush="#E1E8ED"
+                                            BorderThickness="1"
+                                            CornerRadius="4"
+                                            Background="White">
+                                        <Grid RowDefinitions="Auto,*">
+                                            <Border Grid.Row="0"
+                                                    Background="#F8F9FA"
+                                                    BorderBrush="#E1E8ED"
+                                                    BorderThickness="0,0,0,1">
+                                                <TextBlock Text="预览"
+                                                           FontWeight="SemiBold"
+                                                           Margin="10,8"
+                                                           Foreground="#555" />
+                                            </Border>
+                                            <ScrollViewer Grid.Row="1">
+                                                <TextBlock Text="{Binding PreviewContent}"
+                                                           TextWrapping="Wrap"
+                                                           FontFamily="Microsoft YaHei,Segoe UI"
+                                                           FontSize="14"
+                                                           LineHeight="24"
+                                                           Padding="20,15"
+                                                           Foreground="#2C3E50" />
+                                            </ScrollViewer>
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+
+                                <!-- Save Button (Fixed at bottom right) -->
+                                <Button Grid.Row="2"
+                                        HorizontalAlignment="Right"
+                                        Content="保存"
+                                        Classes="Primary"
+                                        Margin="0,10,0,0"
+                                        Command="{Binding SaveDocumentCommand}" />
+                            </Grid>
+
+                            <!-- Empty State -->
                             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
                                         IsVisible="{Binding SelectedDocument, Converter={x:Static ObjectConverters.IsNull}}">
-                                <TextBlock Classes="Body" Text="Select a document to edit" TextAlignment="Center" />
+                                <TextBlock Classes="Body" Text="选择一个文档开始编辑" TextAlignment="Center" />
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -143,7 +285,7 @@
 
             <TabItem Header="Git">
                 <ScrollViewer>
-                    <StackPanel Spacing="15">
+                    <StackPanel Spacing="12">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -154,12 +296,12 @@
                                     Command="{Binding LoadGitStatusCommand}" />
                         </Grid>
 
-                        <Border Classes="Card" Padding="30"
+                        <Border Classes="Card" Padding="20"
                                 IsVisible="{Binding GitStatus, Converter={x:Static ObjectConverters.IsNull}}">
                             <TextBlock Classes="Body" Text="Not a Git repository or Git is not initialized." />
                         </Border>
 
-                        <StackPanel Spacing="12"
+                        <StackPanel Spacing="10"
                                     IsVisible="{Binding GitStatus, Converter={x:Static ObjectConverters.IsNotNull}}">
                             <!-- Current Branch -->
                             <Border Classes="Card" Padding="15">
@@ -175,8 +317,8 @@
                             </Border>
 
                             <!-- Status -->
-                            <Border Classes="Card" Padding="20">
-                                <StackPanel Spacing="10">
+                            <Border Classes="Card" Padding="15">
+                                <StackPanel Spacing="8">
                                     <TextBlock Classes="Subtitle" Text="Status" FontSize="16" />
                                     <TextBlock Classes="Body" IsVisible="{Binding GitStatus.IsClean}">
                                         <Run Text="✓ Working directory is clean" Foreground="#6BCF7F" />
@@ -188,8 +330,8 @@
                             </Border>
 
                             <!-- Latest Commit -->
-                            <Border Classes="Card" Padding="20">
-                                <StackPanel Spacing="5">
+                            <Border Classes="Card" Padding="15">
+                                <StackPanel Spacing="4">
                                     <TextBlock Classes="Subtitle" Text="Latest Commit" FontSize="16" />
                                     <TextBlock Classes="Body" Text="{Binding GitStatus.LatestCommitMessage}" />
                                     <TextBlock Classes="Body" Foreground="#7F8C8D">
@@ -203,8 +345,8 @@
                             </Border>
 
                             <!-- Changes -->
-                            <Border Classes="Card" Padding="20" IsVisible="{Binding GitStatus.ModifiedFiles.Count}">
-                                <StackPanel Spacing="10">
+                            <Border Classes="Card" Padding="15" IsVisible="{Binding GitStatus.ModifiedFiles.Count}">
+                                <StackPanel Spacing="8">
                                     <TextBlock Classes="Subtitle" Text="Modified Files" FontSize="16" />
                                     <ItemsControl ItemsSource="{Binding GitStatus.ModifiedFiles}">
                                         <ItemsControl.ItemTemplate>
@@ -223,7 +365,7 @@
 
             <TabItem Header="账密">
                 <ScrollViewer>
-                    <StackPanel Spacing="15">
+                    <StackPanel Spacing="12">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -233,8 +375,8 @@
                             <Button Grid.Column="1" Content="+ Add Credential" Classes="Primary" />
                         </Grid>
 
-                        <Border Classes="Card" Padding="20" IsVisible="{Binding !Project.Credentials.Count}">
-                            <StackPanel Spacing="8" HorizontalAlignment="Center">
+                        <Border Classes="Card" Padding="15" IsVisible="{Binding !Project.Credentials.Count}">
+                            <StackPanel Spacing="6" HorizontalAlignment="Center">
                                 <TextBlock Classes="Body" Text="🔒 Secure Credential Storage" TextAlignment="Center"
                                            FontWeight="Bold" />
                                 <TextBlock Classes="Body"
@@ -248,7 +390,7 @@
                         <ItemsControl ItemsSource="{Binding Project.Credentials}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Classes="Card" Padding="15" Margin="0,8">
+                                    <Border Classes="Card" Padding="12" Margin="0,6">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
@@ -282,7 +424,7 @@
 
             <TabItem Header="文件占用">
                 <ScrollViewer>
-                    <StackPanel Spacing="15">
+                    <StackPanel Spacing="12">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -293,15 +435,15 @@
                                     Command="{Binding LoadDiskUsageCommand}" />
                         </Grid>
 
-                        <Border Classes="Card" Padding="30"
+                        <Border Classes="Card" Padding="20"
                                 IsVisible="{Binding DiskUsage, Converter={x:Static ObjectConverters.IsNull}}">
                             <TextBlock Classes="Body" Text="Click 'Analyze' to start disk usage analysis." />
                         </Border>
 
-                        <StackPanel Spacing="15"
+                        <StackPanel Spacing="12"
                                     IsVisible="{Binding DiskUsage, Converter={x:Static ObjectConverters.IsNotNull}}">
                             <!-- Total Size -->
-                            <Border Classes="Card" Padding="20">
+                            <Border Classes="Card" Padding="15">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />
@@ -314,13 +456,13 @@
                             </Border>
 
                             <!-- File Types -->
-                            <Border Classes="Card" Padding="20">
-                                <StackPanel Spacing="10">
+                            <Border Classes="Card" Padding="15">
+                                <StackPanel Spacing="8">
                                     <TextBlock Classes="Subtitle" Text="Top File Types" FontSize="16" />
                                     <ItemsControl ItemsSource="{Binding DiskUsage.FileTypeUsages}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <Border Padding="10" Margin="0,5">
+                                                <Border Padding="8" Margin="0,4">
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="100" />
@@ -348,13 +490,13 @@
                             </Border>
 
                             <!-- Largest Folders -->
-                            <Border Classes="Card" Padding="20">
-                                <StackPanel Spacing="10">
+                            <Border Classes="Card" Padding="15">
+                                <StackPanel Spacing="8">
                                     <TextBlock Classes="Subtitle" Text="Largest Folders" FontSize="16" />
                                     <ItemsControl ItemsSource="{Binding DiskUsage.LargestFolders}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <Border Padding="10" Margin="0,5">
+                                                <Border Padding="8" Margin="0,4">
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="*" />
