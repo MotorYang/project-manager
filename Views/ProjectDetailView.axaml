@@ -3,6 +3,9 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:project_manager.ViewModels"
+             xmlns:md="https://github.com/whistyun/Markdown.Avalonia"
+             xmlns:ctxt="using:ColorTextBlock.Avalonia"
+             xmlns:avedit="https://github.com/avaloniaui/avaloniaedit"
              mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="700"
              x:Class="project_manager.Views.ProjectDetailView"
              x:DataType="vm:ProjectDetailViewModel">
@@ -251,15 +254,30 @@
                                                            Margin="10,8"
                                                            Foreground="#555" />
                                             </Border>
-                                            <ScrollViewer Grid.Row="1">
-                                                <TextBlock Text="{Binding PreviewContent}"
-                                                           TextWrapping="Wrap"
-                                                           FontFamily="Microsoft YaHei,Segoe UI"
-                                                           FontSize="14"
-                                                           LineHeight="24"
-                                                           Padding="20,15"
-                                                           Foreground="#2C3E50" />
-                                            </ScrollViewer>
+                                            <Border Grid.Row="1" Padding="20,15" x:CompileBindings="False">
+                                                <md:MarkdownScrollViewer Markdown="{Binding PreviewContent}"
+                                                                         HorizontalAlignment="Stretch"
+                                                                         VerticalAlignment="Stretch">
+                                                    # 本文作者： WangJiaYing @CWHISME
+                                                    # 本文链接： https://wangjiaying.top/2024/10/20/UiharuMind国庆开发笔记/
+                                                    # 版权声明： 本站所有文章除特别声明外，均采用 (CC)BY-NC-SA 许可协议。转载请注明出处！
+
+                                                    <md:MarkdownScrollViewer.Styles>
+                                                        <!-- <FluentTheme /> -->
+                                                        <!-- <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml" /> -->
+                                                        <SimpleTheme />
+                                                        <StyleInclude Source="avares://AvaloniaEdit/Themes/Simple/AvaloniaEdit.xaml" />
+                                                        <Style Selector="Button.CopyButton TextBlock">
+                                                            <Setter Property="Text" Value="📋" />
+                                                        </Style>
+                                                        <Style Selector=".CodeBlock avedit|TextEditor">
+                                                            <Setter Property="ShowLineNumbers" Value="True" />
+                                                            <!-- 强行写死 C#，因为目前 MarkdownScrollViewer 有问题，使用 FluentTheme 代码高亮是有了，但是内容会丢失，而且闪烁 -->
+                                                            <Setter Property="SyntaxHighlighting" Value="C#" />
+                                                        </Style>
+                                                    </md:MarkdownScrollViewer.Styles>
+                                                </md:MarkdownScrollViewer>
+                                            </Border>
                                         </Grid>
                                     </Border>
                                 </Grid>

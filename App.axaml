@@ -3,6 +3,8 @@
              x:Class="project_manager.App"
              xmlns:local="using:project_manager"
              xmlns:converters="using:project_manager.Converters"
+             xmlns:md="clr-namespace:Markdown.Avalonia;assembly=Markdown.Avalonia"
+             xmlns:sty="using:FluentAvalonia.Styling"
              RequestedThemeVariant="Default">
              <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
@@ -20,7 +22,9 @@
     </Application.DataTemplates>
   
     <Application.Styles>
-        <FluentTheme />
+        <SimpleTheme />
+        <sty:FluentAvaloniaTheme />
+        <StyleInclude Source="avares://AvaloniaEdit/Themes/Simple/AvaloniaEdit.xaml"/>
         <StyleInclude Source="/Styles/CartoonTheme.axaml"/>
     </Application.Styles>
     

@@ -17,7 +17,6 @@ public partial class ProjectDetailViewModel : ViewModelBase
     private readonly DocumentService _documentService;
     private readonly CredentialService _credentialService;
     private readonly ProjectService _projectService;
-    private readonly MarkdownRenderService _markdownRenderService;
 
     [ObservableProperty]
     private ProjectModel? _project;
@@ -40,7 +39,7 @@ public partial class ProjectDetailViewModel : ViewModelBase
     [ObservableProperty]
     private DocumentModel? _selectedDocument;
 
-    public string PreviewContent => _markdownRenderService.RenderToFormattedText(SelectedDocument?.Content ?? "");
+    public string PreviewContent => SelectedDocument?.Content ?? "# 预览区域\n\n在左侧编辑器输入内容...";
 
     public ProjectDetailViewModel()
     {
@@ -51,7 +50,6 @@ public partial class ProjectDetailViewModel : ViewModelBase
         _projectService = new ProjectService();
         _documentService = new DocumentService(_projectService);
         _credentialService = new CredentialService(_projectService, _encryptionService);
-        _markdownRenderService = new MarkdownRenderService();
     }
 
     public ProjectDetailViewModel(ProjectModel project) : this()
