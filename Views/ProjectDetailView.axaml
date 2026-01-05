@@ -258,24 +258,6 @@
                                                 <md:MarkdownScrollViewer Markdown="{Binding PreviewContent}"
                                                                          HorizontalAlignment="Stretch"
                                                                          VerticalAlignment="Stretch">
-                                                    # 本文作者： WangJiaYing @CWHISME
-                                                    # 本文链接： https://wangjiaying.top/2024/10/20/UiharuMind国庆开发笔记/
-                                                    # 版权声明： 本站所有文章除特别声明外，均采用 (CC)BY-NC-SA 许可协议。转载请注明出处！
-
-                                                    <md:MarkdownScrollViewer.Styles>
-                                                        <!-- <FluentTheme /> -->
-                                                        <!-- <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml" /> -->
-                                                        <SimpleTheme />
-                                                        <StyleInclude Source="avares://AvaloniaEdit/Themes/Simple/AvaloniaEdit.xaml" />
-                                                        <Style Selector="Button.CopyButton TextBlock">
-                                                            <Setter Property="Text" Value="📋" />
-                                                        </Style>
-                                                        <Style Selector=".CodeBlock avedit|TextEditor">
-                                                            <Setter Property="ShowLineNumbers" Value="True" />
-                                                            <!-- 强行写死 C#，因为目前 MarkdownScrollViewer 有问题，使用 FluentTheme 代码高亮是有了，但是内容会丢失，而且闪烁 -->
-                                                            <Setter Property="SyntaxHighlighting" Value="C#" />
-                                                        </Style>
-                                                    </md:MarkdownScrollViewer.Styles>
                                                 </md:MarkdownScrollViewer>
                                             </Border>
                                         </Grid>

@@ -5,7 +5,8 @@
              xmlns:converters="using:project_manager.Converters"
              xmlns:md="clr-namespace:Markdown.Avalonia;assembly=Markdown.Avalonia"
              xmlns:sty="using:FluentAvalonia.Styling"
-             RequestedThemeVariant="Default">
+			 xmlns:themes="clr-namespace:Avalonia.Themes.Simple;assembly=Avalonia.Themes.Simple"
+             RequestedThemeVariant="Light">
              <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
     <Application.Resources>
@@ -22,7 +23,7 @@
     </Application.DataTemplates>
   
     <Application.Styles>
-        <SimpleTheme />
+        <themes:SimpleTheme />
         <sty:FluentAvaloniaTheme />
         <StyleInclude Source="avares://AvaloniaEdit/Themes/Simple/AvaloniaEdit.xaml"/>
         <StyleInclude Source="/Styles/CartoonTheme.axaml"/>

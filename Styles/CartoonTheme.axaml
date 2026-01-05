@@ -6,13 +6,9 @@
         <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei UI"/>
     </Style>
 
-    <Style Selector="TextBlock">
-        <Setter Property="Foreground" Value="Black"/>
-    </Style>
-    
-    <Style Selector="ToolTip TextBlock">
-        <Setter Property="Foreground" Value="White" />
-    </Style>
+    <!-- <Style Selector="TextBlock"> -->
+    <!--     <Setter Property="Foreground" Value="Black"/> -->
+    <!-- </Style> -->
 
     <Style Selector="Button.Primary">
         <Setter Property="Background" Value="{DynamicResource PrimaryColor}"/>
